@@ -11,11 +11,11 @@ I am a software engineer specialized in frontend development with React & TypeSc
 <!--START_SECTION:waka-->
 
 ```txt
-TSX          16 hrs 25 mins        ████████████████████░░░░░   79.81 %
-Typescript   3 hrs 2 mins          ███▓░░░░░░░░░░░░░░░░░░░░░   14.76 %
-YAML         0 hrs 26 mins         ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.13 %
-Markdown     0 hrs 14 mins         ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.14 %
-Javascript   0 hrs 12 mins         ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.01 %
+TSX          17 hrs 46 mins        ███████████████████░░░░░░   76.03 %
+Typescript   4 hrs 3 mins          ████▒░░░░░░░░░░░░░░░░░░░░   17.37 %
+Markdown     0 hrs 37 mins         ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.66 %
+YAML         0 hrs 26 mins         ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.87 %
+Javascript   0 hrs 12 mins         ▒░░░░░░░░░░░░░░░░░░░░░░░░   00.89 %
 ```
 
 <!--END_SECTION:waka-->
