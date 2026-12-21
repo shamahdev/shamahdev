@@ -1,5 +1,6 @@
 ---
 import { Picture } from "astro:assets";
+import { Icon } from "astro-icon/components";
 
 import airmasImg from "@/assets/work-airmas.jpg";
 import saltImg from "@/assets/work-salt.png";
@@ -17,291 +18,349 @@ import dicodingCer1Img from "@/assets/dicoding/cer-1.png";
 import dicodingCer2Img from "@/assets/dicoding/cer-2.png";
 ---
 
-<div class="flex flex-col gap-4">
-  <h2 class="text-lg font-semibold text-[#CECDC3]">work experiences</h2>
+<section id="experience" class="scroll-mt-20 flex flex-col gap-3">
+  <div
+    class="flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-2"
+  >
+    <h2 class="text-[13px] font-medium text-balance text-[var(--muted)]">
+      Experiences
+    </h2>
+    <span class="text-xs tabular-nums text-[var(--subtle)]">
+      2020–Present
+    </span>
+  </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
-    <div class="flex flex-col gap-4 w-full">
-      <div
-        class="bg-[#1C1B1A] backdrop-blur border border-[#4385BE]/30 rounded-xl py-6 px-8 flex flex-col justify-between w-full gap-8"
-      >
-        <div class="flex gap-4 items-center flex-wrap">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+    {/* Row 1 Left: Airmas Group */}
+    <article
+      id="work-airmas"
+      class="rounded-2xl bg-[#edf5ff] dark:bg-[#142238] p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <div
+          class="size-8 rounded-lg overflow-hidden bg-white flex items-center justify-center"
+        >
           <Picture
             src={airmasImg}
             alt="Airmas Group"
-            loading="eager"
+            width={64}
+            loading="lazy"
             decoding="async"
-            style="object-fit: contain;"
-            width={60}
+            class="size-full object-cover"
           />
         </div>
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[#CECDC3]"><b>airmas group</b> / 2025 - present</h3>
-          <p class="text-sm text-[#878580] leading-loose">
-            As a Frontend Engineer, I built and launched a new user interface
-            for the AyooMall e-commerce platform using Next.js, significantly
-            optimizing performance and business workflows.
-          </p>
-          <p class="text-sm text-[#6F6E6C] leading-loose">
-            I plan to take on more complex challenges, from mastering
-            large-scale system architecture to driving cross-functional
-            initiatives.
-          </p>
-        </div>
+        <span class="text-xs tabular-nums text-[#3b557a] dark:text-[#93c5fd]">
+          2025–Present (1 yr)
+        </span>
       </div>
 
-      <div
-        class="bg-[#1C1B1A] backdrop-blur border border-[#282726] rounded-xl py-6 px-8 flex flex-col justify-between w-full gap-8 relative overflow-hidden"
-      >
-        <div class="flex gap-4 items-center flex-wrap">
-          <Picture
-            src={saltImg}
-            alt="Salt Indonesia"
-            loading="eager"
-            decoding="async"
-            style="object-fit: contain;"
-            width={60}
-          />
-        </div>
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[#CECDC3]"><b>salt</b> / 2023 - 2025</h3>
-          <p class="text-sm text-[#6F6E6C] leading-loose">
-            Brought on board for SALT new branch in Bandung as a mid level
-            front-end engineer.
-          </p>
-          <p class="text-sm text-[#6F6E6C] leading-loose">
-            Worked using React.js for coding and take care of code quality and
-            deployment reliability by creating unit tests. Trusted by companies
-            to work as an outsource in renowned companies like Telkomsel.
-          </p>
-        </div>
-        <span class="h-70"></span>
-        <div class="flex w-full gap-2 absolute -bottom-8 -right-16 items-end">
-          <div class="relative motion-inview" data-from-y="50%">
-            <div class="relative" style="width: 360px;">
-              <Picture
-                src={saltDashboardImg}
-                alt="Salt Indonesia Dashboard"
-                widths={[360, 720]}
-                sizes="360px"
-                loading="lazy"
-                decoding="async"
-                style="object-fit: cover;"
-                layout="constrained"
-              />
-            </div>
-          </div>
-          <div class="relative motion-inview" data-from-y="80%">
-            <div class="relative" style="width: 160px;">
-              <Picture
-                src={saltAppImg}
-                alt="Salt Indonesia Mobile App"
-                widths={[160, 320]}
-                sizes="160px"
-                loading="lazy"
-                decoding="async"
-                style="object-fit: cover;"
-                layout="constrained"
-              />
-            </div>
-          </div>
-        </div>
+      <div class="flex flex-col gap-0.5">
+        <h3 class="text-sm font-semibold text-balance text-[#0f172a] dark:text-white">
+          Airmas Group
+        </h3>
+        <p class="text-xs text-[#3b557a] dark:text-[#93c5fd]">
+          Frontend Engineer
+        </p>
+        <p class="text-[13px] leading-relaxed text-pretty text-[#283c59] dark:text-white/80 pt-1">
+          Rebuilt the{" "}
+          <a
+            href="https://ayoomall.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-dotted underline-offset-3 decoration-[#0f172a]/45 hover:decoration-[#0f172a] text-[#0f172a] dark:decoration-white/45 dark:hover:decoration-white dark:text-white transition-colors"
+          >
+            AyooMall
+          </a>{" "}
+          and{" "}
+          <a
+            href="https://ayoostore.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-dotted underline-offset-3 decoration-[#0f172a]/45 hover:decoration-[#0f172a] text-[#0f172a] dark:decoration-white/45 dark:hover:decoration-white dark:text-white transition-colors"
+          >
+            AyooStore
+          </a>{" "}
+          storefronts for faster shopping, smoother checkouts, and cleaner
+          internal workflows.
+        </p>
       </div>
+    </article>
 
-      <div
-        class="bg-[#FFFCF0] backdrop-blur rounded-xl py-6 px-8 flex flex-col justify-between w-full gap-8"
-      >
-        <div class="flex gap-4 items-center flex-wrap">
+    {/* Row 1 Right: Speaking & Mentoring */}
+    <article
+      class="rounded-2xl bg-[#fffbeb] dark:bg-[#231d12] p-4 sm:p-5 flex flex-col justify-between gap-3.5"
+    >
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
           <Picture
             src={bddImg}
             alt="BDD"
-            loading="eager"
+            width={40}
+            loading="lazy"
             decoding="async"
-            style="object-fit: contain;"
-            width={60}
+            class="h-5 w-auto object-contain"
           />
           <Picture
             src={kampusmerdekaImg}
             alt="Kampus Merdeka x Dicoding"
-            loading="eager"
+            width={40}
+            loading="lazy"
             decoding="async"
-            style="object-fit: contain;"
-            width={60}
+            class="h-5 w-auto object-contain dark:brightness-0 dark:invert dark:opacity-90"
           />
           <Picture
             src={studidevsecopsImg}
             alt="Studidevsecops"
-            loading="eager"
+            width={80}
+            loading="lazy"
             decoding="async"
-            style="object-fit: contain;"
-            width={120}
+            class="h-4 w-auto object-contain dark:brightness-0 dark:invert dark:opacity-90"
           />
         </div>
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[#100F0F]">
-            <b>speaking & mentoring</b> / 2022 - present
-          </h3>
-          <p class="text-sm text-[#6F6E6C] leading-loose">
-            I speak and facilitate workshop on several programs within frontend
-            and project management expertise in collaboration with Dicoding.
-          </p>
-          <p class="text-sm text-[#6F6E6C] leading-loose">
-            Assist in creating a workshop syllabus for frontend development at
-            Studidevsecops.
-          </p>
-        </div>
+        <span class="text-xs tabular-nums text-[#785a3a] dark:text-[#fcd34d]/80">
+          2022–Present (4 yrs)
+        </span>
       </div>
-    </div>
 
-    <div class="flex flex-col w-full gap-4">
-      <div
-        class="from-[#FFFCF0] via-[#FFFCF0] to-[#DA702C]/95 bg-linear-to-b backdrop-blur rounded-xl py-6 px-8 flex flex-col justify-between w-full gap-8 relative overflow-hidden"
-      >
-        <div class="flex gap-4 items-center flex-wrap">
+      <div class="flex flex-col gap-0.5">
+        <h3 class="text-sm font-semibold text-balance text-[#1c1917] dark:text-[#fef3c7]">
+          Speaking & Mentoring
+        </h3>
+        <p class="text-xs text-[#785a3a] dark:text-[#fcd34d]/80">
+          Facilitator & Speaker
+        </p>
+        <p class="text-[13px] leading-relaxed text-pretty text-[#443525] dark:text-[#fde68a]/80 pt-1">
+          Facilitated frontend workshops with{" "}
+          <a
+            href="https://www.dicoding.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-dotted underline-offset-3 decoration-[#1c1917]/45 hover:decoration-[#1c1917] text-[#1c1917] dark:decoration-[#fef3c7]/45 dark:hover:decoration-[#fef3c7] dark:text-[#fef3c7] transition-colors"
+          >
+            Dicoding
+          </a>{" "}
+          and helped write the frontend syllabus at{" "}
+          <a
+            href="https://studidevsecops.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-dotted underline-offset-3 decoration-[#1c1917]/45 hover:decoration-[#1c1917] text-[#1c1917] dark:decoration-[#fef3c7]/45 dark:hover:decoration-[#fef3c7] dark:text-[#fef3c7] transition-colors"
+          >
+            Studidevsecops
+          </a>
+          .
+        </p>
+      </div>
+    </article>
+
+    {/* Row 2 Left: Smeshub */}
+    <article
+      class="rounded-2xl bg-[#fff1e6] dark:bg-[#261912] p-4 sm:p-5 pb-0 sm:pb-0 flex flex-col justify-between gap-3.5 overflow-hidden"
+    >
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
           <Picture
             src={smeshubImg}
             alt="Smeshub"
-            loading="eager"
+            width={92}
+            loading="lazy"
             decoding="async"
-            style="object-fit: contain;"
-            width={120}
+            class="h-5 w-auto object-contain dark:brightness-0 dark:invert dark:opacity-90"
           />
+          <span class="text-xs tabular-nums text-[#7c4d2b] dark:text-[#fdba74]/80">
+            2021–2023 (2 yrs)
+          </span>
         </div>
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[#100F0F]"><b>smeshub</b> / 2021 - 2023</h3>
-          <p class="text-sm text-[#6F6E6C] leading-loose">
-            As the first engineering hired at Smeshub, I turned the founder's
-            vision into a user-friendly MVP through full stack development.
+
+        <div class="flex flex-col gap-0.5">
+          <h3 class="text-sm font-semibold text-balance text-[#1c140e] dark:text-[#ffedd5]">
+            Smeshub
+          </h3>
+          <p class="text-xs text-[#7c4d2b] dark:text-[#fdba74]/80">
+            Founding Engineer → Frontend Lead
           </p>
-          <p class="text-sm text-[#6F6E6C] leading-loose">
-            Later, after our team grew, I assigned as a Frontend Engineer, I led
-            a team and delivering high-quality front-end solutions.
+          <p class="text-[13px] leading-relaxed text-pretty text-[#432917] dark:text-[#fed7aa]/80 pt-1">
+            Shipped the initial full-stack MVP as first hire, then led the
+            frontend squad.
           </p>
-        </div>
-        <span class="h-100"></span>
-        <div
-          class="flex w-full gap-2 absolute -bottom-16 left-0 right-0 items-end justify-center"
-        >
-          <div class="relative motion-inview" data-from-y="150px">
-            <div class="relative" style="width: 300px;">
-              <Picture
-                src={smeshubWeb1Img}
-                alt="Smeshub Platform - Profile Dashboard"
-                widths={[300, 600]}
-                sizes="300px"
-                loading="lazy"
-                decoding="async"
-                style="object-fit: cover;"
-                layout="constrained"
-              />
-            </div>
-          </div>
-          <div class="relative motion-inview" data-from-y="100px">
-            <div class="relative" style="width: 300px;">
-              <Picture
-                src={smeshubWeb2Img}
-                alt="Smeshub Platform - Landing Page"
-                widths={[300, 600]}
-                sizes="300px"
-                loading="lazy"
-                decoding="async"
-                style="object-fit: cover;"
-                layout="constrained"
-              />
-            </div>
-          </div>
-          <div class="relative motion-inview" data-from-y="150px">
-            <div class="relative" style="width: 300px;">
-              <Picture
-                src={smeshubWeb3Img}
-                alt="Smeshub Platform - Enterprise Page"
-                widths={[300, 600]}
-                sizes="300px"
-                loading="lazy"
-                decoding="async"
-                style="object-fit: cover;"
-                layout="constrained"
-              />
-            </div>
-          </div>
         </div>
       </div>
 
-      <div
-        class="bg-[#1C1B1A] backdrop-blur border border-[#4385BE]/30 rounded-xl py-6 px-8 flex flex-col justify-between w-full gap-8 relative overflow-hidden"
-      >
-        <div class="flex gap-4 items-center flex-wrap">
+      <div class="relative pt-1 -mx-1.5 flex items-end justify-center gap-1.5">
+        <div class="w-[32%] rounded-t-md overflow-hidden shadow-xs bg-white">
+          <Picture
+            src={smeshubWeb1Img}
+            alt="Smeshub Profile Dashboard"
+            widths={[240, 480]}
+            sizes="(max-width: 768px) 30vw, 160px"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+        </div>
+        <div class="w-[36%] rounded-t-md overflow-hidden shadow-sm bg-white">
+          <Picture
+            src={smeshubWeb2Img}
+            alt="Smeshub Landing Page"
+            widths={[280, 560]}
+            sizes="(max-width: 768px) 34vw, 180px"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+        </div>
+        <div class="w-[32%] rounded-t-md overflow-hidden shadow-xs bg-white">
+          <Picture
+            src={smeshubWeb3Img}
+            alt="Smeshub Enterprise Page"
+            widths={[240, 480]}
+            sizes="(max-width: 768px) 30vw, 160px"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+        </div>
+      </div>
+    </article>
+
+    {/* Row 2 Right: SALT Indonesia */}
+    <article
+      class="rounded-2xl bg-[#18181b] dark:bg-[#1c1c1f] text-white p-4 sm:p-5 pb-0 sm:pb-0 flex flex-col justify-between gap-3.5 overflow-hidden"
+    >
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <Picture
+            src={saltImg}
+            alt="SALT Indonesia"
+            width={52}
+            loading="lazy"
+            decoding="async"
+            class="h-4.5 w-auto object-contain"
+          />
+          <span class="text-xs tabular-nums text-white/60">
+            2023–2025 (2 yrs)
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <h3 class="text-sm font-semibold text-balance text-white">
+            SALT Indonesia
+          </h3>
+          <p class="text-xs text-white/60">Frontend Engineer</p>
+          <p class="text-[13px] leading-relaxed text-pretty text-white/80 pt-1">
+            Shipped reliable, well-tested web apps from the Bandung branch,
+            including client work for{" "}
+            <a
+              href="https://www.telkomsel.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline decoration-dotted underline-offset-3 decoration-white/45 hover:decoration-white text-white transition-colors"
+            >
+              Telkomsel
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+
+      <div class="relative pt-1 -mx-1.5 flex items-end justify-end gap-1.5">
+        <div class="w-[70%] rounded-t-lg overflow-hidden shadow-sm bg-white">
+          <Picture
+            src={saltDashboardImg}
+            alt="SALT Indonesia Dashboard"
+            widths={[320, 640]}
+            sizes="(max-width: 768px) 62vw, 260px"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+        </div>
+        <div class="w-[28%] rounded-t-lg overflow-hidden shadow-sm bg-white">
+          <Picture
+            src={saltAppImg}
+            alt="SALT Indonesia Mobile App"
+            widths={[160, 320]}
+            sizes="(max-width: 768px) 24vw, 110px"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+        </div>
+      </div>
+    </article>
+
+    {/* Row 3 Full Width: Dicoding Indonesia */}
+    <article
+      id="work-dicoding"
+      class="md:col-span-2 rounded-2xl bg-[#132238] text-white p-4 sm:p-5 pb-0 sm:pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-hidden"
+    >
+      <div class="flex flex-col gap-2.5 sm:max-w-[46%]">
+        <div class="flex items-center gap-2.5">
           <Picture
             src={dicodingImg}
             alt="Dicoding"
-            loading="eager"
+            width={84}
+            loading="lazy"
             decoding="async"
-            style="object-fit: contain;"
-            width={120}
+            class="h-4 w-auto object-contain"
           />
+          <span class="text-xs tabular-nums text-[#93c5fd]">
+            2020–Present (6 yrs)
+          </span>
         </div>
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[#CECDC3]"><b>dicoding</b> / 2020 - present</h3>
-          <p class="text-sm text-[#CECDC3] leading-loose">
-            As an External Code Reviewer, I have successfully provided technical
-            assistance and reviewed over 1200 project submissions from students.
+
+        <div class="flex flex-col gap-0.5">
+          <h3 class="text-sm font-semibold text-balance text-white">
+            Dicoding Indonesia
+          </h3>
+          <p class="text-xs text-[#93c5fd]">External Code Reviewer</p>
+          <p class="text-[13px] leading-relaxed text-pretty text-white/80 pt-1">
+            Reviewed{" "}
+            <span class="font-medium tabular-nums text-white">1,200+</span>{" "}
+            student web & frontend project submissions.
           </p>
-          <p class="text-sm text-[#CECDC3] leading-loose">
-            I have helped many individuals graduate from Dicoding's courses,
-            earning high ratings from satisfied students.
-          </p>
-        </div>
-        <span class="h-60"></span>
-        <div class="flex w-full gap-2 absolute bottom-0">
-          <div class="relative motion-inview" data-from-y="50%">
-            <div class="relative" style="width: 280px;">
-              <Picture
-                src={dicodingCer1Img}
-                alt="Dicoding Academy Reviewer Certificate 2020"
-                widths={[280, 560]}
-                sizes="280px"
-                loading="lazy"
-                decoding="async"
-                style="object-fit: cover;"
-                layout="constrained"
-              />
-            </div>
-          </div>
-          <div class="relative motion-inview" data-from-y="80%">
-            <div class="relative" style="width: 280px;">
-              <Picture
-                src={dicodingCer2Img}
-                alt="Dicoding Academy Reviewer Certificate 2021"
-                widths={[280, 560]}
-                sizes="280px"
-                loading="lazy"
-                decoding="async"
-                style="object-fit: cover;"
-                layout="constrained"
-              />
-            </div>
+          <div class="pt-2.5">
+            <a
+              href="https://cal.com/shamahdev/dicoding-mentoring"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full bg-white/12 hover:bg-white/20 px-3 py-1.5 text-xs font-medium text-white transition-colors"
+            >
+              <span>Book a mentoring session</span>
+              <Icon name="lucide:arrow-up-right" size={13} />
+            </a>
           </div>
         </div>
       </div>
-    </div>
+
+      <div class="flex items-end sm:items-center gap-2 sm:w-[50%]">
+        <div
+          class="w-1/2 rounded-t-lg sm:rounded-lg overflow-hidden shadow-xs bg-white"
+        >
+          <Picture
+            src={dicodingCer1Img}
+            alt="Dicoding Reviewer Certificate 2020"
+            widths={[240, 480]}
+            sizes="(max-width: 768px) 44vw, 200px"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+        </div>
+        <div
+          class="w-1/2 rounded-t-lg sm:rounded-lg overflow-hidden shadow-xs bg-white"
+        >
+          <Picture
+            src={dicodingCer2Img}
+            alt="Dicoding Reviewer Certificate 2021"
+            widths={[240, 480]}
+            sizes="(max-width: 768px) 44vw, 200px"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+        </div>
+      </div>
+    </article>
   </div>
-</div>
-
-<script>
-  import { animate, inView } from "motion";
-
-  document.querySelectorAll(".motion-inview").forEach((element) => {
-    const el = element as HTMLElement;
-    const fromY = el.dataset.fromY ?? "50%";
-    el.style.transform = `translateY(${fromY})`;
-    el.style.willChange = "transform";
-
-    inView(el, () => {
-      animate(
-        el,
-        { transform: "translateY(0)" },
-        { duration: 0.5, ease: "backInOut" },
-      );
-    });
-  });
-</script>
+</section>

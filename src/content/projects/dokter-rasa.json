@@ -1,8 +1,13 @@
 {
-  "title": "dokter rasa",
-  "description": "Yet another restaurant list progressive web app with review and bookmark feature.",
+  "title": "Dokter Rasa",
+  "tagline": "Restaurant discovery & reviews PWA",
+  "description": "Installable restaurant directory with offline caching, reviews, and bookmarking built with automated tests.",
   "year": 2021,
   "url": "https://dokterrasa.web.app/",
+  "category": "PWA",
+  "featured": false,
+  "order": 12,
+  "tags": ["PWA", "Webpack", "Sass", "Jasmine"],
   "icons": [
     "ic-webpack.png",
     "ic-pwa.png",

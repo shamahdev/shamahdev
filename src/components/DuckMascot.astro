@@ -1,0 +1,197 @@
+---
+import { cn } from "@/lib/cn";
+
+type Props = {
+  size?: number;
+  class?: string;
+};
+
+const { size = 48, class: className } = Astro.props;
+---
+
+<div
+  class={cn(
+    "duck-mascot relative inline-block select-none overflow-hidden rounded-full bg-[#FFCE00] shrink-0 cursor-pointer",
+    className,
+  )}
+  style={`width: ${size}px; height: ${size}px;`}
+  data-duck-mascot
+>
+  <svg
+    viewBox="0 0 500 500"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class="size-full block"
+    role="img"
+    aria-label="Shaddam's duck mascot"
+  >
+    <path d="M500 0H0V500H500V0Z" fill="#FFCE00" />
+    <g data-duck-eyes style="transform-origin: 256px 215px;">
+      <path
+        d="M145 247C156.598 247 166 232.673 166 215C166 197.327 156.598 183 145 183C133.402 183 124 197.327 124 215C124 232.673 133.402 247 145 247Z"
+        fill="#1A1A1A"
+      />
+      <path
+        d="M368 247C379.598 247 389 232.673 389 215C389 197.327 379.598 183 368 183C356.402 183 347 197.327 347 215C347 232.673 356.402 247 368 247Z"
+        fill="#1A1A1A"
+      />
+    </g>
+    <g data-duck-beak>
+      <path
+        d="M105 295C115 280 142 277 168 268C191 260 207 238 224 224C233 217 242 214 250 214C258 214 267 217 276 224C293 238 309 260 332 268C358 277 385 280 395 295C391 319 376 343 354 358C328 376 290 385 250 385C210 385 172 376 146 358C124 343 109 319 105 295Z"
+        fill="#FF6A00"
+      />
+      <path
+        d="M107 295C132 311 157 316 182 312C207 308 230 297 250 297C270 297 293 308 318 312C343 316 368 311 393 295C370 316 344 323 318 320C292 317 270 306 250 306C230 306 208 317 182 320C156 323 130 316 107 295Z"
+        fill="#8F2A00"
+      />
+    </g>
+  </svg>
+</div>
+
+<style>
+  @keyframes duck-blink {
+    0%, 92%, 100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.12);
+    }
+  }
+
+  .duck-mascot {
+    transition: transform 150ms ease-out;
+  }
+
+  .duck-mascot:active {
+    transform: scale(0.95);
+  }
+
+  .duck-mascot [data-duck-eyes] path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: duck-blink 5.2s ease-in-out infinite;
+  }
+
+  .duck-mascot[data-offscreen="true"] [data-duck-eyes] path {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .duck-mascot [data-duck-eyes] path {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  const mascots = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-duck-mascot]"),
+  );
+
+  if ("IntersectionObserver" in window && mascots.length > 0) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        (entry.target as HTMLElement).dataset.offscreen = String(
+          !entry.isIntersecting,
+        );
+      }
+    });
+    mascots.forEach((el) => observer.observe(el));
+  }
+
+  if (!prefersReducedMotion && mascots.length > 0) {
+    let pointerX = 0;
+    let pointerY = 0;
+    let hasPointer = false;
+    let rafId = 0;
+
+    const states = mascots.map((el) => ({
+      el,
+      eyes: el.querySelector<SVGGElement>("[data-duck-eyes]"),
+      beak: el.querySelector<SVGGElement>("[data-duck-beak]"),
+      curX: 0,
+      curY: 0,
+    }));
+
+    const tick = () => {
+      let needsNextFrame = false;
+
+      for (const s of states) {
+        if (s.el.dataset.offscreen === "true") continue;
+
+        let targetX = 0;
+        let targetY = 0;
+
+        if (hasPointer) {
+          const rect = s.el.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = pointerX - cx;
+          const dy = pointerY - cy;
+          const dist = Math.hypot(dx, dy);
+          const reach = Math.min(1, dist / 260);
+          const angle = Math.atan2(dy, dx);
+          targetX = Math.cos(angle) * reach;
+          targetY = Math.sin(angle) * reach;
+        }
+
+        s.curX += (targetX - s.curX) * 0.16;
+        s.curY += (targetY - s.curY) * 0.16;
+
+        if (
+          Math.abs(targetX - s.curX) > 0.002 ||
+          Math.abs(targetY - s.curY) > 0.002
+        ) {
+          needsNextFrame = true;
+        }
+
+        if (s.eyes) {
+          const ex = (s.curX * 30).toFixed(2);
+          const ey = (s.curY * 22).toFixed(2);
+          s.eyes.setAttribute("transform", `translate(${ex} ${ey})`);
+        }
+        if (s.beak) {
+          const bx = (s.curX * 18).toFixed(2);
+          const by = (s.curY * 13).toFixed(2);
+          s.beak.setAttribute("transform", `translate(${bx} ${by})`);
+        }
+      }
+
+      if (needsNextFrame) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const wake = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        hasPointer = true;
+        wake();
+      },
+      { passive: true },
+    );
+
+    document.addEventListener("pointerleave", () => {
+      hasPointer = false;
+      wake();
+    });
+
+    window.addEventListener("blur", () => {
+      hasPointer = false;
+      wake();
+    });
+  }
+</script>

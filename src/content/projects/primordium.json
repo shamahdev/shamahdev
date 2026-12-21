@@ -1,0 +1,12 @@
+{
+  "title": "Primordium",
+  "tagline": "Valorant daily store companion for mobile",
+  "description": "An unofficial React Native & Expo companion app to check daily Valorant skin rotations, featured bundles, and Night Market across multiple Riot accounts without launching the game.",
+  "year": 2026,
+  "url": "https://github.com/shamahdev/primordium",
+  "repo": "shamahdev/primordium",
+  "category": "Mobile App",
+  "featured": true,
+  "order": 3,
+  "tags": ["Expo", "React Native", "TypeScript", "Android"]
+}

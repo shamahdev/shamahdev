@@ -1,55 +1,117 @@
 ---
 import { getCollection } from "astro:content";
-import Container from "@/components/Container.astro";
-import Hero from "@/components/Hero.astro";
+import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
+import DuckMascot from "@/components/DuckMascot.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
 
 const posts = (await getCollection("blog")).filter((p) => !p.data.draft);
 posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 ---
 
 <Layout
-  title="blog | shamah.dev"
-  description="Writing about frontend engineering, products, and building."
+  title="Blog — shamah.dev"
+  description="Notes on frontend engineering, product craft, and things I build."
 >
-  <Hero class="px-8 py-12 flex-col items-center">
-    <Container>
-      <main class="w-full flex flex-col gap-8">
-        <div class="flex items-center justify-between gap-4">
-          <h1 class="text-[32px] text-[#CECDC3] font-bold">blog</h1>
-          <a href="/" class="text-sm text-[#CECDC3] underline">home</a>
+  <div class="min-h-dvh bg-[var(--paper)] text-[var(--ink)]">
+    <main
+      id="main-content"
+      class="max-w-[740px] mx-auto px-5 sm:px-8 pt-14 pb-20 flex flex-col gap-10"
+    >
+      <header
+        class="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-6"
+      >
+        <div class="flex items-center gap-3.5">
+          <a href="/" aria-label="Back to home">
+            <DuckMascot size={42} />
+          </a>
+          <div class="flex flex-col">
+            <h1 class="text-xl font-semibold text-balance text-[var(--ink)]">
+              Writing
+            </h1>
+            <p class="text-sm text-pretty text-[var(--muted)]">
+              Notes on frontend engineering and building.
+            </p>
+          </div>
         </div>
+        <div class="flex items-center gap-2">
+          <ThemeToggle />
+          <a href="/" class="pill pill-light">
+            <Icon name="lucide:arrow-left" size={14} />
+            <span>Index</span>
+          </a>
+        </div>
+      </header>
 
-        {
-          posts.length === 0 ? (
-            <p class="text-[#6F6E6C]">No posts yet.</p>
-          ) : (
-            <ul class="flex flex-col gap-4">
-              {posts.map((post) => (
-                <li>
-                  <a href={`/blog/${post.slug}`} class="block group">
-                    <div class="flex flex-col gap-1">
-                      <p class="text-[#CECDC3] font-semibold group-hover:underline">
+      {
+        posts.length === 0 ? (
+          <div class="flex flex-col items-start gap-4 py-2">
+            <div class="flex items-start gap-3.5">
+              <span
+                class="size-9 rounded-[9px] bg-[var(--surface)] flex items-center justify-center text-[var(--muted)] shrink-0"
+                aria-hidden="true"
+              >
+                <Icon name="lucide:file-text" size={16} />
+              </span>
+              <div class="flex flex-col gap-1">
+                <p class="text-[15px] font-medium text-[var(--ink)]">
+                  No posts yet.
+                </p>
+                <p class="text-sm text-pretty text-[var(--muted)]">
+                  Follow on X for updates.
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://x.com/shamahdev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pill"
+            >
+              <span>Follow on X</span>
+              <Icon name="lucide:arrow-up-right" size={14} />
+            </a>
+          </div>
+        ) : (
+          <ul class="flex flex-col divide-y divide-[var(--border)]">
+            {posts.map((post) => (
+              <li>
+                <a
+                  href={`/blog/${post.id}`}
+                  class="group flex items-start gap-3.5 py-4 px-3 -mx-3 rounded-[14px] hover:bg-[var(--surface)] transition-colors no-underline"
+                >
+                  <span
+                    class="size-9 rounded-[9px] bg-[var(--surface)] flex items-center justify-center text-[var(--body)] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  >
+                    <Icon name="lucide:file-text" size={16} />
+                  </span>
+                  <div class="flex-1 min-w-0 flex flex-col gap-1">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h2 class="text-[15px] font-medium text-balance text-[var(--ink)] group-hover:underline underline-offset-4">
                         {post.data.title}
-                      </p>
-                      <p class="text-sm text-[#6F6E6C]">
-                        {post.data.description}
-                      </p>
-                      <p class="text-xs text-[#878580]">
+                      </h2>
+                      <time
+                        datetime={post.data.pubDate.toISOString()}
+                        class="text-xs tabular-nums text-[var(--subtle)] shrink-0"
+                      >
                         {post.data.pubDate.toLocaleDateString("en-US", {
                           year: "numeric",
                           month: "short",
                           day: "2-digit",
                         })}
-                      </p>
+                      </time>
                     </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
-      </main>
-    </Container>
-  </Hero>
+                    <p class="text-sm leading-relaxed text-pretty text-[var(--body)]">
+                      {post.data.description}
+                    </p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </main>
+  </div>
 </Layout>

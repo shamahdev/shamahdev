@@ -1,0 +1,133 @@
+---
+import { Icon } from "astro-icon/components";
+import DuckMascot from "@/components/DuckMascot.astro";
+import GitHubHeatmap from "@/components/GitHubHeatmap.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import { cn } from "@/lib/cn";
+
+type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+---
+
+<aside
+  class={cn("flex flex-col gap-4 lg:pr-5", className)}
+  aria-label="About Shaddam Amru Hasibuan"
+>
+  <header class="flex flex-col gap-4">
+    <div class="flex flex-col items-start gap-3">
+      <a
+        href="/"
+        class="block rounded-full focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 shrink-0"
+        aria-label="Shaddam Amru Hasibuan, home"
+      >
+        <DuckMascot size={80} />
+      </a>
+      <div class="flex flex-col min-w-0 gap-0.5">
+        <h1 class="text-lg font-semibold text-balance text-[var(--ink)] leading-snug">
+          <a href="/" class="no-underline text-inherit">
+            Shaddam Amru Hasibuan
+          </a>
+        </h1>
+        <p class="text-[13px] text-pretty text-[var(--muted)] leading-tight">
+          Frontend Product Engineer · Indonesia
+        </p>
+      </div>
+    </div>
+
+    <p class="text-sm leading-relaxed text-[var(--muted)] text-pretty">
+      Im Shaddam/Shamah. I build web products, try new tools, and volunteer as
+      a speaker and mentor.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+      <a
+        href="https://drive.google.com/file/d/1z-Jsr22Sc1EyFJDuhJV7Td4zxnk96KTQ/view?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="pill"
+      >
+        <span>Resume</span>
+        <Icon name="lucide:arrow-up-right" size={14} />
+      </a>
+      <button
+        type="button"
+        class="pill pill-light"
+        data-copy-email="hello@shamah.dev"
+        aria-label="Copy hello@shamah.dev to clipboard"
+      >
+        <Icon name="lucide:mail" size={14} />
+        <span data-copy-label>hello@shamah.dev</span>
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 text-[var(--muted)]">
+      <a
+        href="https://github.com/shamahdev"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
+        aria-label="Shaddam on GitHub"
+      >
+        <Icon name="lucide:github" size={14} />
+        <span>GitHub</span>
+      </a>
+      <span class="text-[var(--border)]" aria-hidden="true">/</span>
+      <a
+        href="https://www.linkedin.com/in/shamahdev/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
+        aria-label="Shaddam on LinkedIn"
+      >
+        <Icon name="lucide:linkedin" size={14} />
+        <span>LinkedIn</span>
+      </a>
+      <span class="text-[var(--border)]" aria-hidden="true">/</span>
+      <a
+        href="https://x.com/shamahdev"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
+        aria-label="Shaddam on X"
+      >
+        <span>X</span>
+      </a>
+      <span class="text-[var(--border)]" aria-hidden="true">/</span>
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
+      >
+        <span>Blog</span>
+      </a>
+      <span class="text-[var(--border)]" aria-hidden="true">/</span>
+      <ThemeToggle inline />
+    </div>
+  </header>
+
+  <GitHubHeatmap />
+</aside>
+
+<script>
+  const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  if (copyBtn) {
+    const email = copyBtn.dataset.copyEmail ?? "hello@shamah.dev";
+    const label = copyBtn.querySelector("[data-copy-label]");
+    let resetTimer: number | undefined;
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        if (label) label.textContent = "Copied";
+        clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          if (label) label.textContent = email;
+        }, 1800);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>

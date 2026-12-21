@@ -1,0 +1,12 @@
+{
+  "title": "Finn",
+  "tagline": "Personal finance tracker with native MCP",
+  "description": "Personal finance tracker that works with your AI agents: transactions, budgets, recurring payments, and debt management. Open source with 1-click self-hosting on Cloudflare.",
+  "year": 2026,
+  "url": "https://github.com/shamahdev/finn",
+  "repo": "shamahdev/finn",
+  "category": "Full-Stack & MCP",
+  "featured": true,
+  "order": 1,
+  "tags": ["Solid", "TanStack Start", "Cloudflare D1", "Effect", "MCP"]
+}

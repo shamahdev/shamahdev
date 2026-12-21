@@ -17,9 +17,15 @@ const projects = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/projects" }),
   schema: z.object({
     title: z.string(),
+    tagline: z.string().optional(),
     description: z.string(),
     year: z.number(),
     url: z.string().url(),
+    repo: z.string().optional(),
+    category: z.string().optional(),
+    featured: z.boolean().default(false),
+    order: z.number().default(99),
+    tags: z.array(z.string()).default([]),
     icons: z.array(z.string()).default([])
   })
 });

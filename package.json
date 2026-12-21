@@ -12,21 +12,18 @@
 		"astro": "astro"
 	},
 	"dependencies": {
-		"@astrojs/mdx": "^5.0.4",
-		"@astrojs/vercel": "^10.0.6",
-		"@fontsource-variable/plus-jakarta-sans": "^5.2.8",
-		"@fontsource/libre-baskerville": "^5.2.10",
-		"@iconify-json/lucide": "^1.2.106",
-		"@tailwindcss/typography": "^0.5.19",
-		"@tailwindcss/vite": "^4.3.0",
-		"@vercel/speed-insights": "^2.0.0",
-		"astro": "^6.3.1",
-		"astro-icon": "^1.1.5",
+		"@astrojs/mdx": "^8.2.0",
+		"@astrojs/vercel": "^12.0.2",
+		"@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+		"@iconify-json/lucide": "^1.2.168",
+		"@tailwindcss/typography": "^0.5.20",
+		"@tailwindcss/vite": "^4.3.5",
+		"@vercel/speed-insights": "^2.1.1",
+		"astro": "^7.5.2",
+		"astro-icon": "^1.2.0",
 		"clsx": "^2.1.1",
-		"embla-carousel": "^8.6.0",
-		"motion": "^12.38.0",
-		"tailwind-merge": "^3.6.0",
-		"tailwindcss": "^4.3.0"
+		"tailwind-merge": "^3.7.3",
+		"tailwindcss": "^4.3.5"
 	},
 	"overrides": {
 		"path-to-regexp": "6.3.0"

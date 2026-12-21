@@ -1,8 +1,13 @@
 {
-  "title": "celenganku",
-  "description": "Students finance management or money saving progressive web app.",
+  "title": "Celenganku",
+  "tagline": "Student savings progressive web app",
+  "description": "Offline-capable personal savings and budget tracker designed for students, integrated with Midtrans.",
   "year": 2021,
   "url": "https://github.com/shamahdev/celenganku",
+  "category": "PWA",
+  "featured": false,
+  "order": 11,
+  "tags": ["PWA", "Firebase", "Midtrans", "Tailwind"],
   "icons": [
     "ic-firebase.png",
     "ic-webpack.png",

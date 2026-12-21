@@ -1,0 +1,167 @@
+---
+import { cn } from "@/lib/cn";
+
+type Props = {
+  class?: string;
+  inline?: boolean;
+};
+
+const { class: className, inline = false } = Astro.props;
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Toggle color theme"
+  title="Toggle theme"
+  class={cn(
+    inline
+      ? "inline-flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5 cursor-pointer group focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 rounded"
+      : "pill pill-light !p-0 !w-[34px] shrink-0 group",
+    className,
+  )}
+>
+  {/* Sun icon (shown in dark mode to switch to light) */}
+  <svg
+    class="size-[15px] hidden dark:block transition-transform duration-150 ease-out group-hover:rotate-12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2" />
+    <path d="M12 20v2" />
+    <path d="m4.93 4.93 1.41 1.41" />
+    <path d="m17.66 17.66 1.41 1.41" />
+    <path d="M2 12h2" />
+    <path d="M20 12h2" />
+    <path d="m6.34 17.66-1.41 1.41" />
+    <path d="m19.07 4.93-1.41 1.41" />
+  </svg>
+
+  {/* Moon icon (shown in light mode to switch to dark) */}
+  <svg
+    class="size-[15px] block dark:hidden transition-transform duration-150 ease-out group-hover:-rotate-12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+</button>
+
+<script>
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]"),
+  );
+
+  const applyTheme = (theme: "light" | "dark", persist = true) => {
+    const root = document.documentElement;
+    const isDark = theme === "dark";
+    root.classList.toggle("dark", isDark);
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"]',
+    );
+    if (meta) meta.content = isDark ? "#111110" : "#ffffff";
+
+    buttons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode",
+      );
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {}
+    }
+
+    window.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
+  };
+
+  // Sync initial aria-pressed
+  const initialDark = document.documentElement.classList.contains("dark");
+  buttons.forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(initialDark));
+    btn.setAttribute(
+      "aria-label",
+      initialDark ? "Switch to light mode" : "Switch to dark mode",
+    );
+  });
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const next: "light" | "dark" = document.documentElement.classList.contains(
+        "dark",
+      )
+        ? "light"
+        : "dark";
+
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const startViewTransition = (
+        document as Document & {
+          startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+        }
+      ).startViewTransition;
+
+      if (!startViewTransition || reduced) {
+        applyTheme(next);
+        return;
+      }
+
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+
+      const transition = startViewTransition.call(document, () => {
+        applyTheme(next);
+      });
+
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 380,
+            easing: "cubic-bezier(0.32, 0.72, 0, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      });
+    });
+  });
+
+  // Follow OS theme changes if user hasn't explicitly chosen
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", (ev) => {
+      try {
+        if (localStorage.getItem("theme")) return;
+      } catch {}
+      applyTheme(ev.matches ? "dark" : "light", false);
+    });
+</script>

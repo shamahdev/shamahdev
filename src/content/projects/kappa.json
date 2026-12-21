@@ -1,0 +1,12 @@
+{
+  "title": "Kappa",
+  "tagline": "Discord job radar with CV fit grading",
+  "description": "Keyword-based job finder with CV fit grading, live reports on what recruiters look for, a kanban tracker, and instant notifications.",
+  "year": 2026,
+  "url": "https://github.com/shamahdev/kappa-bot",
+  "repo": "shamahdev/kappa-bot",
+  "category": "Bot & Web App",
+  "featured": true,
+  "order": 2,
+  "tags": ["TypeScript", "Bun", "Discord", "Drizzle", "Neon"]
+}

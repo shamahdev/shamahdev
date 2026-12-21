@@ -1,0 +1,345 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Picture } from "astro:assets";
+import { Icon } from "astro-icon/components";
+
+import kappaIcon from "@/assets/project-kappa.svg";
+import primordiumIcon from "@/assets/project-primordium.png";
+import finnIcon from "@/assets/project-finn.svg";
+
+type Project = CollectionEntry<"projects">;
+
+type Props = {
+  projects: Project[];
+};
+
+type NpmPackage = {
+  name: string;
+  version: string;
+  description: string;
+  url: string;
+};
+
+type NpmSearchResponse = {
+  objects?: Array<{
+    package: {
+      name: string;
+      version: string;
+      description?: string;
+      links?: { npm?: string };
+    };
+  }>;
+};
+
+const { projects } = Astro.props;
+
+const featured = projects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const shortDescriptions: Record<string, string> = {
+  finn: "Personal finance tracker that works with your AI agents: transactions, budgets, recurring payments, and debt management. Open source with 1-click self-hosting on Cloudflare.",
+  kappa:
+    "Keyword-based job finder with CV fit grading, live reports on what recruiters look for, a kanban tracker, and instant notifications.",
+  primordium:
+    "Mobile companion to check daily Valorant stores across multiple accounts.",
+};
+
+let npmPackages: NpmPackage[] = [];
+
+try {
+  const res = await fetch(
+    "https://registry.npmjs.org/-/v1/search?text=maintainer:shamah&size=50",
+  );
+  if (res.ok) {
+    const data = (await res.json()) as NpmSearchResponse;
+    npmPackages = (data.objects ?? []).map((item) => ({
+      name: item.package.name,
+      version: item.package.version,
+      description: item.package.description ?? "",
+      url:
+        item.package.links?.npm ??
+        `https://www.npmjs.com/package/${item.package.name}`,
+    }));
+  }
+} catch {
+  npmPackages = [
+    {
+      name: "@shamah/opencode-agentrouter",
+      version: "0.2.1",
+      description:
+        "AgentRouter provider plugin for OpenCode with model discovery, pricing, pacing and gateway recovery.",
+      url: "https://www.npmjs.com/package/@shamah/opencode-agentrouter",
+    },
+    {
+      name: "@shamah/dynamic-qris",
+      version: "0.1.2",
+      description:
+        "Zero-dependency, type-safe dynamic QRIS payload generator for TypeScript.",
+      url: "https://www.npmjs.com/package/@shamah/dynamic-qris",
+    },
+  ];
+}
+---
+
+<section
+  id="projects"
+  class="scroll-mt-20 flex flex-col gap-1.5"
+  data-work-tabs
+>
+  <div
+    class="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-2"
+  >
+    <div
+      class="flex items-center gap-4"
+      role="tablist"
+      aria-label="Projects and packages"
+    >
+      <button
+        type="button"
+        role="tab"
+        id="tab-projects"
+        aria-selected="true"
+        aria-controls="panel-projects"
+        data-tab-trigger="projects"
+        class="text-[13px] font-medium text-[var(--ink)] cursor-pointer transition-colors"
+      >
+        Projects
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-packages"
+        aria-selected="false"
+        aria-controls="panel-packages"
+        data-tab-trigger="packages"
+        tabindex="-1"
+        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--subtle)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+      >
+        <span>Packages</span>
+        <span class="text-[11px] tabular-nums text-[var(--subtle)]">
+          {npmPackages.length}
+        </span>
+      </button>
+    </div>
+
+    <a
+      href="https://github.com/shamahdev"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-tab-ext="projects"
+      class="inline-flex items-center gap-1 text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+    >
+      <span>GitHub</span>
+      <Icon name="lucide:arrow-up-right" size={13} />
+    </a>
+    <a
+      href="https://www.npmjs.com/~shamah"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-tab-ext="packages"
+      hidden
+      class="inline-flex items-center gap-1 text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+    >
+      <span>npm</span>
+      <Icon name="lucide:arrow-up-right" size={13} />
+    </a>
+  </div>
+
+  {/* Projects Panel */}
+  <div
+    id="panel-projects"
+    role="tabpanel"
+    aria-labelledby="tab-projects"
+    data-tab-panel="projects"
+  >
+    <ul class="flex flex-col divide-y divide-[var(--border)]">
+      {
+        featured.map((project) => (
+          <li id={`project-${project.id}`} class="scroll-mt-20">
+            <a
+              href={project.data.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-start gap-3 py-2.5 px-2.5 -mx-2.5 rounded-xl hover:bg-[var(--surface)] transition-colors"
+            >
+              <div class="size-6 rounded-md overflow-hidden shrink-0 mt-0.5">
+                {project.id === "kappa" && (
+                  <img
+                    src={kappaIcon.src}
+                    alt=""
+                    width="24"
+                    height="24"
+                    class="size-full object-cover block"
+                    loading="eager"
+                    decoding="async"
+                  />
+                )}
+                {project.id === "primordium" && (
+                  <Picture
+                    src={primordiumIcon}
+                    alt=""
+                    widths={[48, 96]}
+                    sizes="24px"
+                    class="size-full object-cover block"
+                    loading="eager"
+                    decoding="async"
+                  />
+                )}
+                {project.id === "finn" && (
+                  <img
+                    src={finnIcon.src}
+                    alt=""
+                    width="24"
+                    height="24"
+                    class="size-full object-cover block"
+                    loading="eager"
+                    decoding="async"
+                  />
+                )}
+              </div>
+
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="text-[15px] font-medium text-balance text-[var(--ink)] group-hover:underline underline-offset-4 truncate">
+                    {project.data.title}
+                  </h3>
+                  <Icon
+                    name="lucide:arrow-up-right"
+                    size={14}
+                    class="text-[var(--subtle)] group-hover:text-[var(--ink)] transition-colors shrink-0"
+                  />
+                </div>
+
+                <p class="text-[13px] leading-relaxed text-pretty text-[var(--body)]">
+                  {shortDescriptions[project.id] ?? project.data.description}
+                </p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="pt-2">
+      <a
+        href="https://github.com/shamahdev?tab=repositories"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+      >
+        <span>See other projects</span>
+        <Icon name="lucide:arrow-up-right" size={14} />
+      </a>
+    </div>
+  </div>
+
+  {/* Packages Panel */}
+  <div
+    id="panel-packages"
+    role="tabpanel"
+    aria-labelledby="tab-packages"
+    data-tab-panel="packages"
+    hidden
+  >
+    <ul class="flex flex-col divide-y divide-[var(--border)]">
+      {
+        npmPackages.map((pkg) => (
+          <li>
+            <a
+              href={pkg.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-start gap-3 py-2.5 px-2.5 -mx-2.5 rounded-xl hover:bg-[var(--surface)] transition-colors"
+            >
+              <span
+                class="text-[var(--muted)] shrink-0 mt-1"
+                aria-hidden="true"
+              >
+                <Icon name="lucide:package" size={16} />
+              </span>
+
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="text-sm font-medium text-[var(--ink)] group-hover:underline underline-offset-4 truncate">
+                    {pkg.name}
+                  </h3>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs tabular-nums text-[var(--subtle)]">
+                      v{pkg.version}
+                    </span>
+                    <Icon
+                      name="lucide:arrow-up-right"
+                      size={14}
+                      class="text-[var(--subtle)] group-hover:text-[var(--ink)] transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {pkg.description && (
+                  <p class="text-[13px] leading-relaxed text-pretty text-[var(--body)]">
+                    {pkg.description}
+                  </p>
+                )}
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector("[data-work-tabs]");
+  if (root) {
+    const triggers = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-tab-trigger]"),
+    );
+    const panels = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-tab-panel]"),
+    );
+    const extLinks = Array.from(
+      root.querySelectorAll<HTMLAnchorElement>("[data-tab-ext]"),
+    );
+
+    const activate = (name: string) => {
+      triggers.forEach((btn) => {
+        const active = btn.dataset.tabTrigger === name;
+        btn.setAttribute("aria-selected", String(active));
+        btn.tabIndex = active ? 0 : -1;
+        btn.classList.toggle("text-[var(--ink)]", active);
+        btn.classList.toggle("text-[var(--subtle)]", !active);
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.tabPanel !== name;
+      });
+
+      extLinks.forEach((link) => {
+        link.hidden = link.dataset.tabExt !== name;
+      });
+    };
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tabTrigger) activate(btn.dataset.tabTrigger);
+      });
+
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const next =
+            triggers[
+              (idx + (e.key === "ArrowRight" ? 1 : -1) + triggers.length) %
+                triggers.length
+            ];
+          if (next?.dataset.tabTrigger) {
+            activate(next.dataset.tabTrigger);
+            next.focus();
+          }
+        }
+      });
+    });
+  }
+</script>

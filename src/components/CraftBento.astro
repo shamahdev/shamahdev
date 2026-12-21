@@ -1,0 +1,145 @@
+---
+import { Picture } from "astro:assets";
+
+import arNestleImg from "@/assets/ar-nestle.png";
+import arSentralImg from "@/assets/ar-sentral.png";
+import arWyethImg from "@/assets/ar-wyeth.png";
+import workSmeshubImg from "@/assets/work-smeshub.png";
+import brandMantenkuhImg from "@/assets/brand-mantenkuh.png";
+import brandSiomayImg from "@/assets/brand-siomay.png";
+import brandPrintingmartImg from "@/assets/brand-printingmart.png";
+import brandArtireImg from "@/assets/brand-artire.png";
+---
+
+<section id="craft" class="scroll-mt-20 flex flex-col gap-3">
+  <div
+    class="flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-2"
+  >
+    <h2 class="text-[13px] font-medium text-balance text-[var(--muted)]">
+      Craft
+    </h2>
+  </div>
+
+  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 pt-1">
+    <li class="flex flex-col gap-1">
+      <h3 class="text-sm font-medium text-balance text-[var(--ink)]">
+        Frontend
+      </h3>
+      <p class="text-[13px] leading-relaxed text-pretty text-[var(--body)]">
+        I ship fast, maintainable web products from zero to launch, solo or
+        leading a frontend team.
+      </p>
+    </li>
+
+    <li class="flex flex-col gap-1">
+      <h3 class="text-sm font-medium text-balance text-[var(--ink)]">
+        UI / UX
+      </h3>
+      <p class="text-[13px] leading-relaxed text-pretty text-[var(--body)]">
+        I design clear user flows and component systems, then build them
+        straight into production without handoff friction.
+      </p>
+    </li>
+
+    <li class="flex flex-col gap-2">
+      <div class="flex flex-col gap-1">
+        <h3 class="text-sm font-medium text-balance text-[var(--ink)]">
+          AR / Interactive
+        </h3>
+        <p class="text-[13px] leading-relaxed text-pretty text-[var(--body)]">
+          Built freelance AR apps and campaign filters for product launches and
+          brand activations. Clients I've worked with:
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 pt-1">
+        <div class="h-4.5 w-10 flex items-center">
+          <Picture
+            src={arNestleImg}
+            alt="Nestle"
+            loading="lazy"
+            decoding="async"
+            class="max-h-full max-w-full object-contain dark:brightness-0 dark:invert dark:opacity-90"
+          />
+        </div>
+        <div class="h-4.5 w-10 flex items-center">
+          <Picture
+            src={arSentralImg}
+            alt="Sentral Tunjungan"
+            loading="lazy"
+            decoding="async"
+            class="max-h-full max-w-full object-contain"
+          />
+        </div>
+        <div class="h-4.5 w-20 flex items-center">
+          <Picture
+            src={arWyethImg}
+            alt="Wyeth Nutrition"
+            loading="lazy"
+            decoding="async"
+            class="max-h-full max-w-full object-contain"
+          />
+        </div>
+      </div>
+    </li>
+
+    <li class="flex flex-col gap-2">
+      <div class="flex flex-col gap-1">
+        <h3 class="text-sm font-medium text-balance text-[var(--ink)]">
+          Brand Identity
+        </h3>
+        <p class="text-[13px] leading-relaxed text-pretty text-[var(--body)]">
+          Designed <span class="tabular-nums">20+</span> logos and{" "}
+          <span class="tabular-nums">3</span> full brand identities (logo,
+          stationery, and social). Brands I've made:
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3.5 pt-1">
+        <div class="h-3.5 w-14 flex items-center">
+          <Picture
+            src={workSmeshubImg}
+            alt="Smeshub"
+            loading="lazy"
+            decoding="async"
+            class="max-h-full max-w-full object-contain dark:brightness-0 dark:invert dark:opacity-90"
+          />
+        </div>
+        <div class="h-4.5 w-14 flex items-center">
+          <Picture
+            src={brandMantenkuhImg}
+            alt="Mantenkuh"
+            loading="lazy"
+            decoding="async"
+            class="max-h-full max-w-full object-contain dark:brightness-0 dark:invert dark:opacity-90"
+          />
+        </div>
+        <div class="h-4.5 w-9 flex items-center">
+          <Picture
+            src={brandSiomayImg}
+            alt="Siomay Lonjong"
+            loading="lazy"
+            decoding="async"
+            class="max-h-full max-w-full object-contain"
+          />
+        </div>
+        <div class="h-4.5 w-16 flex items-center">
+          <Picture
+            src={brandPrintingmartImg}
+            alt="Printingmart"
+            loading="lazy"
+            decoding="async"
+            class="max-h-full max-w-full object-contain dark:brightness-0 dark:invert dark:opacity-90"
+          />
+        </div>
+        <div class="h-4.5 w-10 flex items-center">
+          <Picture
+            src={brandArtireImg}
+            alt="Artire"
+            loading="lazy"
+            decoding="async"
+            class="max-h-full max-w-full object-contain dark:brightness-0 dark:invert dark:opacity-90"
+          />
+        </div>
+      </div>
+    </li>
+  </ul>
+</section>

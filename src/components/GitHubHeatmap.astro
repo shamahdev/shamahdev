@@ -1,0 +1,95 @@
+---
+type ContributionDay = {
+  date: string;
+  count: number;
+  level: 0 | 1 | 2 | 3 | 4;
+};
+
+type ApiResponse = {
+  total?: { lastYear?: number };
+  contributions?: ContributionDay[];
+};
+
+const WEEKS = 24;
+const DAYS_TO_SHOW = WEEKS * 7;
+
+let totalLastYear = 0;
+let days: ContributionDay[] = [];
+
+try {
+  const res = await fetch(
+    "https://github-contributions-api.jogruber.de/v4/shamahdev?y=last",
+  );
+  if (res.ok) {
+    const data = (await res.json()) as ApiResponse;
+    totalLastYear = data.total?.lastYear ?? 0;
+    const all = data.contributions ?? [];
+    days = all.slice(-DAYS_TO_SHOW);
+  }
+} catch {
+  // Fallback to empty grid if offline during build
+}
+
+const weeks: ContributionDay[][] = [];
+for (let i = 0; i < days.length; i += 7) {
+  weeks.push(days.slice(i, i + 7));
+}
+
+const levelVars: Record<number, string> = {
+  0: "var(--heat-0)",
+  1: "var(--heat-1)",
+  2: "var(--heat-2)",
+  3: "var(--heat-3)",
+  4: "var(--heat-4)",
+};
+
+const cell = 10;
+const gap = 3;
+const step = cell + gap;
+const svgWidth = Math.max(1, weeks.length) * step - gap;
+const svgHeight = 7 * step - gap;
+---
+
+{
+  weeks.length > 0 && (
+    <div class="flex flex-col gap-2 pt-4 border-t border-[var(--border)]">
+      <div class="flex items-baseline justify-between gap-2">
+        <a
+          href="https://github.com/shamahdev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+        >
+          Nerd Meter
+        </a>
+        {totalLastYear > 0 && (
+          <span class="text-[11px] tabular-nums text-[var(--subtle)]">
+            {totalLastYear.toLocaleString("en-US")} / yr
+          </span>
+        )}
+      </div>
+
+      <svg
+        viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+        class="w-full h-auto block"
+        role="img"
+        aria-label={`GitHub contribution heatmap for shamahdev: ${totalLastYear} contributions in the last year`}
+      >
+        {weeks.map((week, col) =>
+          week.map((day, row) => (
+            <rect
+              x={col * step}
+              y={row * step}
+              width={cell}
+              height={cell}
+              rx="2.5"
+              fill={levelVars[day.level] ?? levelVars[0]}
+            >
+              <title>{`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}</title>
+            </rect>
+          )),
+        )}
+      </svg>
+    </div>
+  )
+}

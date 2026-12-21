@@ -1,8 +1,13 @@
 {
-  "title": "dokter kimo",
-  "description": "Game-based learning mobile app for Kihajar Mobile App Competition 2020..",
+  "title": "Dokter Kimo",
+  "tagline": "Educational mobile game",
+  "description": "Game-based learning mobile app built in Unity and C# for the Kihajar Mobile App Competition 2020.",
   "year": 2020,
   "url": "https://github.com/shamahdev/dokter-kimo",
+  "category": "Mobile Game",
+  "featured": false,
+  "order": 13,
+  "tags": ["Unity", "C#", "Adobe Animate"],
   "icons": [
     "ic-unity.png",
     "ic-csharp.png",
