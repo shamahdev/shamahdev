@@ -5,15 +5,17 @@ import ProfileSidebar from "@/components/ProfileSidebar.astro";
 import FeaturedProjectsBento from "@/components/FeaturedProjectsBento.astro";
 import CraftBento from "@/components/CraftBento.astro";
 import WorkExperienceSection from "@/components/WorkExperienceSection.astro";
-import AuroraFooter from "@/components/AuroraFooter.astro";
+import AuroraHeader from "@/components/AuroraHeader.astro";
 
 const projects = await getCollection("projects");
 ---
 
 <Layout>
-  <div id="top" class="min-h-dvh bg-[var(--paper)] text-[var(--ink)] flex flex-col">
+  <div id="top" class="relative min-h-dvh bg-[var(--paper)] text-[var(--ink)]">
+    <AuroraHeader />
+
     <div
-      class="w-full max-w-[1260px] mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start flex-1"
+      class="relative z-10 w-full max-w-[1260px] mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
     >
       <ProfileSidebar class="lg:col-span-4 lg:sticky lg:top-12" />
 
@@ -26,7 +28,5 @@ const projects = await getCollection("projects");
         <CraftBento />
       </main>
     </div>
-
-    <AuroraFooter />
   </div>
 </Layout>
