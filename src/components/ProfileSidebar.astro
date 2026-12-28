@@ -25,19 +25,19 @@ const { class: className } = Astro.props;
       >
         <DuckMascot size={80} />
       </a>
-      <div class="flex flex-col min-w-0 gap-0.5">
-        <h1 class="text-lg font-semibold text-balance text-[var(--ink)] leading-snug">
+      <div class="flex flex-col min-w-0 gap-1">
+        <h1 class="font-serif text-[24px] font-normal tracking-[-0.015em] text-balance text-[var(--ink)] leading-tight">
           <a href="/" class="no-underline text-inherit">
             Shaddam Amru Hasibuan
           </a>
         </h1>
-        <p class="text-[13px] text-pretty text-[var(--muted)] leading-tight">
+        <p class="font-mono text-[11px] uppercase tracking-[0.04em] text-pretty text-[var(--muted)] leading-snug">
           Frontend Product Engineer · Indonesia
         </p>
       </div>
     </div>
 
-    <p class="text-sm leading-relaxed text-[var(--muted)] text-pretty">
+    <p class="text-[14px] leading-relaxed text-[var(--body)] text-pretty">
       Im Shaddam/Shamah. I build web products, try new tools, and volunteer as
       a speaker and mentor.
     </p>
@@ -63,15 +63,15 @@ const { class: className } = Astro.props;
       </button>
     </div>
 
-    <div class="flex flex-wrap items-center gap-3 text-[var(--muted)]">
+    <div class="flex flex-wrap items-center gap-2.5 text-[var(--muted)]">
       <a
         href="https://github.com/shamahdev"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
         aria-label="Shaddam on GitHub"
       >
-        <Icon name="lucide:github" size={14} />
+        <Icon name="lucide:github" size={13} />
         <span>GitHub</span>
       </a>
       <span class="text-[var(--border)]" aria-hidden="true">/</span>
@@ -79,10 +79,10 @@ const { class: className } = Astro.props;
         href="https://www.linkedin.com/in/shamahdev/"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
         aria-label="Shaddam on LinkedIn"
       >
-        <Icon name="lucide:linkedin" size={14} />
+        <Icon name="lucide:linkedin" size={13} />
         <span>LinkedIn</span>
       </a>
       <span class="text-[var(--border)]" aria-hidden="true">/</span>
@@ -90,7 +90,7 @@ const { class: className } = Astro.props;
         href="https://x.com/shamahdev"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
         aria-label="Shaddam on X"
       >
         <span>X</span>
@@ -98,7 +98,7 @@ const { class: className } = Astro.props;
       <span class="text-[var(--border)]" aria-hidden="true">/</span>
       <a
         href="/blog"
-        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors py-0.5"
       >
         <span>Blog</span>
       </a>

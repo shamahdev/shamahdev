@@ -7,7 +7,9 @@
       "dependencies": {
         "@astrojs/mdx": "^8.2.0",
         "@astrojs/vercel": "^12.0.2",
-        "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+        "@fontsource-variable/inter": "^6.0.1",
+        "@fontsource-variable/newsreader": "^6.0.1",
+        "@fontsource/departure-mono": "^6.0.0",
         "@iconify-json/lucide": "^1.2.168",
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
@@ -110,7 +112,11 @@
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.2", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA=="],
 
-    "@fontsource-variable/plus-jakarta-sans": ["@fontsource-variable/plus-jakarta-sans@5.3.1", "", {}, "sha512-gAU0yNCltN+rvUKNdc5KkVfI8fli4yNd9LFvxQd+EQ7qArbV9CmcfrrDQMZvKYQat6XDqpQSOVZr0OKOJopqEg=="],
+    "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.1", "", {}, "sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw=="],
+
+    "@fontsource-variable/newsreader": ["@fontsource-variable/newsreader@6.0.1", "", {}, "sha512-CZwXjo1JrctZ0qmO3KMOqolIWubY6ri8Y4YSp/HFoPPLiZYFObYEe8QOVNtTlTndvYY0dRpPmXP+aaw/nvTs4Q=="],
+
+    "@fontsource/departure-mono": ["@fontsource/departure-mono@6.0.0", "", {}, "sha512-H6id4YtxGNuz7ancx7iCdxi25M8DI4j46F6fy/d3UYDkHxhmXJ9x1JmKcylO7rW3tVeT9gNrOWlXxH78VmVx4A=="],
 
     "@iconify-json/lucide": ["@iconify-json/lucide@1.2.168", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-wxyPaFU/mjTz+3AKZN+bgXshr1bV/t+sHOz4F84NeKDB8w6zkVQPTTefnHuT08DaJL/xWbZGbXPjZ6jc8etIfA=="],
 

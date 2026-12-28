@@ -102,7 +102,7 @@ try {
         aria-selected="true"
         aria-controls="panel-projects"
         data-tab-trigger="projects"
-        class="text-[13px] font-medium text-[var(--ink)] cursor-pointer transition-colors"
+        class="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink)] cursor-pointer transition-colors"
       >
         Projects
       </button>
@@ -114,10 +114,10 @@ try {
         aria-controls="panel-packages"
         data-tab-trigger="packages"
         tabindex="-1"
-        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--subtle)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--subtle)] hover:text-[var(--ink)] cursor-pointer transition-colors"
       >
         <span>Packages</span>
-        <span class="text-[11px] tabular-nums text-[var(--subtle)]">
+        <span class="text-[10.5px] tabular-nums text-[var(--subtle)]">
           {npmPackages.length}
         </span>
       </button>
@@ -128,10 +128,10 @@ try {
       target="_blank"
       rel="noopener noreferrer"
       data-tab-ext="projects"
-      class="inline-flex items-center gap-1 text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+      class="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
     >
       <span>GitHub</span>
-      <Icon name="lucide:arrow-up-right" size={13} />
+      <Icon name="lucide:arrow-up-right" size={12} />
     </a>
     <a
       href="https://www.npmjs.com/~shamah"
@@ -139,10 +139,10 @@ try {
       rel="noopener noreferrer"
       data-tab-ext="packages"
       hidden
-      class="inline-flex items-center gap-1 text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+      class="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
     >
       <span>npm</span>
-      <Icon name="lucide:arrow-up-right" size={13} />
+      <Icon name="lucide:arrow-up-right" size={12} />
     </a>
   </div>
 
@@ -201,7 +201,7 @@ try {
 
               <div class="flex-1 min-w-0 flex flex-col gap-0.5">
                 <div class="flex items-baseline justify-between gap-3">
-                  <h3 class="text-[15px] font-medium text-balance text-[var(--ink)] group-hover:underline underline-offset-4 truncate">
+                  <h3 class="font-serif text-[17px] font-normal tracking-[-0.005em] text-balance text-[var(--ink)] group-hover:underline underline-offset-4 truncate">
                     {project.data.title}
                   </h3>
                   <Icon
@@ -226,10 +226,10 @@ try {
         href="https://github.com/shamahdev?tab=repositories"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
       >
         <span>See other projects</span>
-        <Icon name="lucide:arrow-up-right" size={14} />
+        <Icon name="lucide:arrow-up-right" size={13} />
       </a>
     </div>
   </div>
@@ -261,11 +261,11 @@ try {
 
               <div class="flex-1 min-w-0 flex flex-col gap-0.5">
                 <div class="flex items-baseline justify-between gap-3">
-                  <h3 class="text-sm font-medium text-[var(--ink)] group-hover:underline underline-offset-4 truncate">
+                  <h3 class="font-mono text-[13px] font-normal text-[var(--ink)] group-hover:underline underline-offset-4 truncate">
                     {pkg.name}
                   </h3>
                   <div class="flex items-center gap-2 shrink-0">
-                    <span class="text-xs tabular-nums text-[var(--subtle)]">
+                    <span class="font-mono text-[11px] tabular-nums text-[var(--subtle)]">
                       v{pkg.version}
                     </span>
                     <Icon

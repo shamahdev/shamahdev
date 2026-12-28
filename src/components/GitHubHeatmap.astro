@@ -58,12 +58,12 @@ const svgHeight = 7 * step - gap;
           href="https://github.com/shamahdev"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
+          class="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
         >
           Nerd Meter
         </a>
         {totalLastYear > 0 && (
-          <span class="text-[11px] tabular-nums text-[var(--subtle)]">
+          <span class="font-mono text-[11px] uppercase tracking-[0.03em] tabular-nums text-[var(--subtle)]">
             {totalLastYear.toLocaleString("en-US")} / yr
           </span>
         )}

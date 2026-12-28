@@ -1,59 +1,66 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/newsreader/standard.css";
+@import "@fontsource-variable/newsreader/standard-italic.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/departure-mono";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader Variable", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "Departure Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
   color-scheme: light;
-  --paper: #ffffff;
-  --surface: #f7f7f6;
-  --ink: #121212;
-  --body: #525250;
-  --muted: #737370;
-  --subtle: #8a8a86;
-  --border: rgba(18, 18, 18, 0.08);
+  --paper: #fffbf4;
+  --surface: #f5f0e8;
+  --ink: #2b2b2b;
+  --body: rgba(43, 43, 43, 0.88);
+  --muted: #746960;
+  --subtle: #9a8f85;
+  --border: rgba(43, 43, 43, 0.11);
+  --selection-ink: #a87b4f;
 
-  --pill-dark-bg: #121212;
-  --pill-dark-fg: #ffffff;
-  --pill-dark-hover: #262626;
-  --pill-light-bg: #f4f4f3;
-  --pill-light-fg: #121212;
-  --pill-light-hover: #e9e9e7;
+  --pill-dark-bg: #2b2b2b;
+  --pill-dark-fg: #fffbf4;
+  --pill-dark-hover: #3d342b;
+  --pill-light-bg: #f5f0e8;
+  --pill-light-fg: #2b2b2b;
+  --pill-light-hover: #ebe4d8;
 
-  --heat-0: #f1f1ef;
-  --heat-1: #9be9a8;
-  --heat-2: #40c463;
-  --heat-3: #30a14e;
-  --heat-4: #216e39;
+  --heat-0: #efe9de;
+  --heat-1: #c5d9c3;
+  --heat-2: #7db284;
+  --heat-3: #3e8c54;
+  --heat-4: #21763c;
 }
 
 :root.dark {
   color-scheme: dark;
-  --paper: #111110;
-  --surface: #1b1b19;
-  --ink: #f3f3f1;
-  --body: #b8b8b3;
-  --muted: #8f8f8a;
-  --subtle: #73736e;
-  --border: rgba(255, 255, 255, 0.09);
+  --paper: #16140f;
+  --surface: #211e18;
+  --ink: #f5f0e8;
+  --body: #d6cfc4;
+  --muted: #9e958a;
+  --subtle: #7a7267;
+  --border: rgba(245, 240, 232, 0.1);
+  --selection-ink: #a87b4f;
 
-  --pill-dark-bg: #f3f3f1;
-  --pill-dark-fg: #111110;
-  --pill-dark-hover: #e2e2df;
-  --pill-light-bg: #1f1f1d;
-  --pill-light-fg: #f3f3f1;
-  --pill-light-hover: #2a2a27;
+  --pill-dark-bg: #f5f0e8;
+  --pill-dark-fg: #16140f;
+  --pill-dark-hover: #e7e0d5;
+  --pill-light-bg: #23201a;
+  --pill-light-fg: #f5f0e8;
+  --pill-light-hover: #2f2a22;
 
-  --heat-0: #1e1e1c;
-  --heat-1: #0e4429;
-  --heat-2: #006d32;
-  --heat-3: #26a641;
-  --heat-4: #39d353;
+  --heat-0: #24201a;
+  --heat-1: #1a3a26;
+  --heat-2: #225c36;
+  --heat-3: #2f854b;
+  --heat-4: #4caf68;
 }
 
 html {
@@ -63,6 +70,9 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
   font-feature-settings: "rlig" 1, "calt" 1;
 }
 
@@ -70,12 +80,12 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--paper);
-  color: var(--ink);
+  color: var(--body);
   overflow-x: clip;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  background: color-mix(in srgb, var(--selection-ink) 24%, transparent);
   color: var(--ink);
 }
 

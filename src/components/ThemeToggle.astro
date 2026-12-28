@@ -73,7 +73,7 @@ const { class: className, inline = false } = Astro.props;
     const meta = document.querySelector<HTMLMetaElement>(
       'meta[name="theme-color"]',
     );
-    if (meta) meta.content = isDark ? "#111110" : "#ffffff";
+    if (meta) meta.content = isDark ? "#16140f" : "#fffbf4";
 
     buttons.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(isDark));

@@ -26,7 +26,7 @@ posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
             <DuckMascot size={42} />
           </a>
           <div class="flex flex-col">
-            <h1 class="text-xl font-semibold text-balance text-[var(--ink)]">
+            <h1 class="font-serif text-[26px] font-normal tracking-[-0.015em] text-balance text-[var(--ink)] leading-tight">
               Writing
             </h1>
             <p class="text-sm text-pretty text-[var(--muted)]">
@@ -88,12 +88,12 @@ posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
                   </span>
                   <div class="flex-1 min-w-0 flex flex-col gap-1">
                     <div class="flex items-baseline justify-between gap-4">
-                      <h2 class="text-[15px] font-medium text-balance text-[var(--ink)] group-hover:underline underline-offset-4">
+                      <h2 class="font-serif text-[18px] font-normal tracking-[-0.005em] text-balance text-[var(--ink)] group-hover:underline underline-offset-4">
                         {post.data.title}
                       </h2>
                       <time
                         datetime={post.data.pubDate.toISOString()}
-                        class="text-xs tabular-nums text-[var(--subtle)] shrink-0"
+                        class="font-mono text-[11px] uppercase tracking-[0.03em] tabular-nums text-[var(--subtle)] shrink-0"
                       >
                         {post.data.pubDate.toLocaleDateString("en-US", {
                           year: "numeric",

@@ -2,24 +2,24 @@
 name: shamah.dev
 description: Personal portfolio for Shaddam Amru Hasibuan — Frontend Product Engineer
 colors:
-  paper: "#FFFFFF"
-  surface: "#F7F7F6"
-  surface-subtle: "#F2F2F0"
-  surface-elevated: "#FCFCFC"
-  ink: "#121212"
-  body: "#525250"
-  muted: "#737370"
-  border: "rgba(23, 23, 21, 0.08)"
-  accent-red: "#FF3B30"
-  accent-green: "#16A34A"
-  duck-yellow: "#FFCE00"
-  duck-beak: "#FF6A00"
+  paper: "#FFFBF4"
+  surface: "#F5F0E8"
+  ink: "#2B2B2B"
+  body: "rgba(43, 43, 43, 0.88)"
+  muted: "#746960"
+  subtle: "#9A8F85"
+  border: "rgba(43, 43, 43, 0.11)"
+  selection-ink: "#A87B4F"
+  dark-paper: "#16140F"
+  dark-surface: "#211E18"
+  dark-ink: "#F5F0E8"
 typography:
-  sans: "Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif"
-  mono: "Geist Mono Variable, Geist Mono, ui-monospace, monospace"
+  serif: "Newsreader Variable, Iowan Old Style, Palatino, Georgia, serif"
+  sans: "Inter Variable, system-ui, -apple-system, sans-serif"
+  mono: "Departure Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
 rounded:
   inner: 12px
-  card: 20px
+  card: 16px
   full: 9999px
 ---
 
@@ -27,9 +27,9 @@ rounded:
 
 ## 1. Overview
 
-**Creative Direction: Crisp Light Studio + Bento Index**
+**Creative Direction: Warm Archival Editorial + Bento Index**
 
-Inspired by the tactile clarity of `adiarya.com`, the site pairs a pure white studio canvas (`#FFFFFF`) with soft stone bento cards (`#F7F7F6`), hairline inset borders, Geist typography, and restrained micro-interactions — anchored by a live cursor-tracking duck mascot display picture.
+Pairs a warm cream paper canvas (`#FFFBF4`) and parchment surfaces (`#F5F0E8`) with warm charcoal ink (`#2B2B2B`), taupe metadata (`#746960`), and sepia text selection (`#A87B4F`), alongside a warm espresso dark mode (`#16140F`). Typography combines **Newsreader** editorial serif headings, **Inter** neo-grotesque body copy, and uppercase **Departure Mono** technical labels — anchored by the live cursor-tracking duck mascot display picture.
 
 ## 2. Layout Architecture
 
