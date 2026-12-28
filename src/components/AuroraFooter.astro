@@ -1,0 +1,407 @@
+---
+---
+
+<div
+  aria-hidden="true"
+  data-aurora-footer
+  class="aurora-footer relative w-full h-56 sm:h-72 overflow-hidden select-none mt-auto"
+>
+  {/* Smooth transition from page paper (#fffbf4 / #16140f) down into deep polar night */}
+  <div class="aurora-night-backdrop pointer-events-none absolute inset-0"></div>
+
+  {/* Crisp stars & shooting star layer (unblurred) */}
+  <canvas
+    data-aurora-stars
+    class="pointer-events-none absolute inset-0 block w-full h-full"
+  ></canvas>
+
+  {/* Silky undulating aurora curtains layer */}
+  <canvas
+    data-aurora-canvas
+    class="pointer-events-none absolute inset-0 block w-full h-full scale-x-110 origin-bottom"
+    style="filter: blur(11px);"
+  ></canvas>
+
+  {/* Soft top veil to guarantee zero seam against --paper */}
+  <div class="aurora-top-veil pointer-events-none absolute inset-x-0 top-0 h-24 sm:h-28"></div>
+</div>
+
+<style>
+  /* Light mode: warm cream paper melts through warm umber twilight into deep espresso night */
+  .aurora-night-backdrop {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 251, 244, 0) 0%,
+      rgba(68, 56, 44, 0.14) 24%,
+      rgba(38, 31, 24, 0.58) 52%,
+      rgba(22, 19, 14, 0.92) 80%,
+      #12100c 100%
+    );
+  }
+
+  /* Dark mode: warm espresso melts seamlessly into deeper obsidian-espresso */
+  :global(.dark) .aurora-night-backdrop {
+    background: linear-gradient(
+      to bottom,
+      rgba(22, 20, 15, 0) 0%,
+      rgba(19, 17, 13, 0.45) 38%,
+      rgba(15, 13, 10, 0.88) 75%,
+      #0e0c09 100%
+    );
+  }
+
+  .aurora-top-veil {
+    background: linear-gradient(
+      to bottom,
+      var(--paper) 0%,
+      color-mix(in srgb, var(--paper) 55%, transparent) 45%,
+      transparent 100%
+    );
+  }
+</style>
+
+<script>
+  (() => {
+    const container = document.querySelector<HTMLElement>("[data-aurora-footer]");
+    const auroraCanvas = document.querySelector<HTMLCanvasElement>(
+      "[data-aurora-canvas]",
+    );
+    const starsCanvas = document.querySelector<HTMLCanvasElement>(
+      "[data-aurora-stars]",
+    );
+    if (!container || !auroraCanvas || !starsCanvas) return;
+
+    const aCtx = auroraCanvas.getContext("2d");
+    const sCtx = starsCanvas.getContext("2d");
+    if (!aCtx || !sCtx) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    type Curtain = {
+      freq1: number;
+      freq2: number;
+      speed1: number;
+      speed2: number;
+      rayFreq1: number;
+      rayFreq2: number;
+      raySpeed: number;
+      yBase: number;
+      height: number;
+      phase: number;
+      stops: [string, string, string];
+      alpha: number;
+    };
+
+    const CURTAINS: Curtain[] = [
+      {
+        // Primary sweeping warm jade -> golden sage -> ochre ribbon
+        freq1: 2.1,
+        freq2: 4.8,
+        speed1: 0.3,
+        speed2: -0.21,
+        rayFreq1: 19,
+        rayFreq2: 7.2,
+        raySpeed: 0.85,
+        yBase: 0.94,
+        height: 0.72,
+        phase: 0.5,
+        stops: ["92, 206, 146", "184, 198, 118", "232, 168, 92"],
+        alpha: 0.3,
+      },
+      {
+        // Secondary folding warm amber -> terracotta rose -> dusky plum
+        freq1: 3.0,
+        freq2: 6.1,
+        speed1: -0.26,
+        speed2: 0.29,
+        rayFreq1: 25,
+        rayFreq2: 10.5,
+        raySpeed: -1.1,
+        yBase: 0.89,
+        height: 0.68,
+        phase: 2.3,
+        stops: ["238, 182, 98", "222, 128, 102", "174, 112, 138"],
+        alpha: 0.25,
+      },
+      {
+        // High shimmering champagne-gold & warm mint filaments
+        freq1: 4.1,
+        freq2: 2.2,
+        speed1: 0.4,
+        speed2: 0.17,
+        rayFreq1: 36,
+        rayFreq2: 15,
+        raySpeed: 1.4,
+        yBase: 0.96,
+        height: 0.8,
+        phase: 4.4,
+        stops: ["246, 218, 146", "118, 216, 158", "212, 138, 148"],
+        alpha: 0.2,
+      },
+    ];
+
+    type Star = {
+      x: number;
+      y: number;
+      r: number;
+      phase: number;
+      speed: number;
+      tint: string;
+    };
+
+    let aw = 0;
+    let ah = 0;
+    let sw = 0;
+    let sh = 0;
+    let dpr = 1;
+    let stars: Star[] = [];
+
+    // Subtle pointer influence (normalized x in 0..1)
+    let pointerX = 0.5;
+    let pointerStrength = 0;
+    let targetPointerStrength = 0;
+
+    // Occasional delicate shooting star
+    const meteor = {
+      active: false,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      age: 0,
+      life: 0.9,
+      cooldown: 4.5,
+    };
+
+    const rebuildStars = () => {
+      const count = Math.min(72, Math.max(28, Math.floor(sw / 18)));
+      stars = Array.from({ length: count }, (_, i) => {
+        // Place stars mostly in the darker lower 68% of the horizon
+        const seed = (n: number) => {
+          const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5453;
+          return v - Math.floor(v);
+        };
+        const tints = ["#fffbf4", "#fef3c7", "#fde68a", "#d8e8d4"];
+        return {
+          x: seed(1) * sw,
+          y: (0.28 + seed(2) * 0.68) * sh,
+          r: 0.6 + seed(3) * 1.0,
+          phase: seed(4) * Math.PI * 2,
+          speed: 0.9 + seed(5) * 1.8,
+          tint: tints[i % tints.length],
+        };
+      });
+    };
+
+    const resize = () => {
+      const rect = container.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Compact resolution for blurred aurora curtains
+      aw = Math.max(180, Math.round(rect.width / 4));
+      ah = Math.max(76, Math.round(rect.height / 3));
+      auroraCanvas.width = aw;
+      auroraCanvas.height = ah;
+
+      // Crisp resolution for pinprick stars & shooting star
+      sw = Math.max(240, Math.round(rect.width));
+      sh = Math.max(160, Math.round(rect.height));
+      starsCanvas.width = Math.round(sw * dpr);
+      starsCanvas.height = Math.round(sh * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      rebuildStars();
+    };
+
+    const renderAurora = (t: number) => {
+      aCtx.clearRect(0, 0, aw, ah);
+      aCtx.globalCompositeOperation = "lighter";
+
+      const colStep = 2;
+      for (const c of CURTAINS) {
+        for (let x = 0; x < aw; x += colStep) {
+          const u = x / aw;
+
+          // Gentle pointer brightening when hovering near this column
+          const distToPointer = Math.abs(u - pointerX);
+          const pointerBoost =
+            pointerStrength * Math.exp(-Math.pow(distToPointer * 5.5, 2)) * 0.45;
+
+          // Flowing silk-like arc & fold
+          const arc = Math.sin(u * Math.PI) * 0.1;
+          const fold =
+            Math.sin(u * Math.PI * c.freq1 + t * c.speed1 + c.phase) * 0.09 +
+            Math.sin(u * Math.PI * c.freq2 + t * c.speed2 + c.phase * 1.6) * 0.05;
+
+          // Traveling vertical ray shafts
+          const waveCluster =
+            0.5 +
+            0.5 *
+              Math.sin(
+                u * Math.PI * c.rayFreq1 +
+                  t * c.raySpeed +
+                  Math.sin(u * Math.PI * c.rayFreq2 - t * c.raySpeed * 0.55) * 2.4,
+              );
+          const slowEnvelope =
+            0.4 +
+            0.6 *
+              Math.sin(u * Math.PI * 1.8 - t * c.speed1 * 1.25 + c.phase);
+
+          const rayStrength = Math.pow(waveCluster, 1.7) * slowEnvelope;
+          const alpha = c.alpha * (0.22 + rayStrength * 1.15 + pointerBoost);
+          if (alpha < 0.008) continue;
+
+          const bottomY = ah * (c.yBase - arc + fold * 0.55);
+          const rayHeight = ah * c.height * (0.58 + rayStrength * 0.52 + pointerBoost * 0.3);
+          const topY = Math.max(0, bottomY - rayHeight);
+
+          const grad = aCtx.createLinearGradient(x, bottomY, x, topY);
+          grad.addColorStop(0, `rgba(${c.stops[0]}, 0)`);
+          grad.addColorStop(0.14, `rgba(${c.stops[0]}, ${(alpha * 0.95).toFixed(3)})`);
+          grad.addColorStop(0.38, `rgba(${c.stops[0]}, ${(alpha * 0.85).toFixed(3)})`);
+          grad.addColorStop(0.68, `rgba(${c.stops[1]}, ${(alpha * 0.55).toFixed(3)})`);
+          grad.addColorStop(0.9, `rgba(${c.stops[2]}, ${(alpha * 0.24).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${c.stops[2]}, 0)`);
+
+          aCtx.fillStyle = grad;
+          aCtx.fillRect(x, topY, colStep + 1, bottomY - topY + ah * 0.14);
+        }
+      }
+
+      aCtx.globalCompositeOperation = "source-over";
+    };
+
+    const renderStars = (t: number, dt: number) => {
+      sCtx.clearRect(0, 0, sw, sh);
+
+      for (const st of stars) {
+        const depthMask = Math.min(1, Math.max(0, (st.y / sh - 0.26) / 0.45));
+        const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
+        const alpha = depthMask * twinkle * 0.72;
+        if (alpha < 0.04) continue;
+
+        sCtx.globalAlpha = alpha;
+        sCtx.fillStyle = st.tint;
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // Occasional shooting star
+      if (!prefersReducedMotion) {
+        if (!meteor.active) {
+          meteor.cooldown -= dt;
+          if (meteor.cooldown <= 0) {
+            meteor.active = true;
+            meteor.age = 0;
+            meteor.life = 0.75 + Math.random() * 0.35;
+            meteor.x = sw * (0.18 + Math.random() * 0.64);
+            meteor.y = sh * (0.34 + Math.random() * 0.22);
+            const dir = Math.random() > 0.5 ? 1 : -1;
+            meteor.vx = dir * (160 + Math.random() * 90);
+            meteor.vy = 52 + Math.random() * 34;
+          }
+        } else {
+          meteor.age += dt;
+          const u = meteor.age / meteor.life;
+          if (u >= 1) {
+            meteor.active = false;
+            meteor.cooldown = 7 + Math.random() * 6;
+          } else {
+            const x = meteor.x + meteor.vx * meteor.age;
+            const y = meteor.y + meteor.vy * meteor.age;
+            const tail = 0.16;
+            const tx = x - meteor.vx * tail;
+            const ty = y - meteor.vy * tail;
+            const fade = Math.sin(u * Math.PI);
+
+            const grad = sCtx.createLinearGradient(x, y, tx, ty);
+            grad.addColorStop(0, `rgba(255, 251, 244, ${(fade * 0.85).toFixed(3)})`);
+            grad.addColorStop(0.4, `rgba(242, 185, 73, ${(fade * 0.42).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(242, 185, 73, 0)");
+
+            sCtx.globalAlpha = 1;
+            sCtx.strokeStyle = grad;
+            sCtx.lineWidth = 1.4;
+            sCtx.lineCap = "round";
+            sCtx.beginPath();
+            sCtx.moveTo(x, y);
+            sCtx.lineTo(tx, ty);
+            sCtx.stroke();
+          }
+        }
+      }
+
+      sCtx.globalAlpha = 1;
+    };
+
+    let visible = true;
+    let rafId = 0;
+    let elapsed = 2.6;
+    let lastTime = 0;
+
+    const tick = (now: number) => {
+      if (!visible) {
+        rafId = 0;
+        return;
+      }
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+      lastTime = now;
+      elapsed += dt;
+      pointerStrength += (targetPointerStrength - pointerStrength) * Math.min(1, dt * 4);
+
+      renderAurora(elapsed);
+      renderStars(elapsed, dt);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (prefersReducedMotion) {
+        renderAurora(elapsed);
+        renderStars(elapsed, 0);
+        return;
+      }
+      if (!rafId && visible) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    container.addEventListener(
+      "pointermove",
+      (e) => {
+        const rect = container.getBoundingClientRect();
+        pointerX = (e.clientX - rect.left) / Math.max(1, rect.width);
+        targetPointerStrength = 1;
+      },
+      { passive: true },
+    );
+
+    container.addEventListener("pointerleave", () => {
+      targetPointerStrength = 0;
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        if (visible) start();
+      });
+      obs.observe(container);
+    }
+
+    let resizeTimer: number | undefined;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resize();
+        renderAurora(elapsed);
+        renderStars(elapsed, 0);
+      }, 120);
+    });
+
+    resize();
+    start();
+  })();
+</script>
